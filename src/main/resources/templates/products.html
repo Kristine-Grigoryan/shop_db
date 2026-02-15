@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title> Products</title>
+</head>
+<body>
+<th:block th:insert="fragments/HeaderFragments::header"></th:block>
+
+Products list
+<a href="/products">Show All Products</a>
+<a href="/products/add">Add Product</a>
+<table border="1">
+    <tr>
+        <th>Picture</th>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th> CreatedAt</th>
+    </tr>
+
+    <tr th:each="product : ${products}">
+        <td>
+        <td>
+            <img th:if="${product.getPictureName() != null && !product.getPictureName().equals('')}" th:src="@{/image/get(picName=${product.pictureName})}" width="50">
+            <img th:if="${product.getPictureName() == null || product.getPictureName().equals('')}" th:src="@{/images/img.png}" width="50">
+
+        </td>
+
+
+        <td th:text="${product.title}"></td>
+        <td th:text="${product.price}"></td>
+        <td th:text="${product.description}"></td>
+        <td th:text="${product.createdAt}"></td>
+
+        <a th:href="@{/products(categoryid=${product.category.id})}"
+               th:text="${product.category.name}"
+            ></a>
+
+
+
+    </tr>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+</head>
+<body>
+<th:block th:insert="fragments/HeaderFragments::header"></th:block>
+
+
+<a href="/users/add">Add User</a> <br>
+Users
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Surname</th>
+        <th>Email</th>
+        <th>Password</th>
+         <th>UserType</th>
+    </tr>
+    <tr th:each="u : ${users}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.name}"></td>
+        <td th:text="${u.surname}"></td>
+        <td th:text="${u.email}"></td>
+        <td th:text="${u.password}"></td>
+        <td th:text="${u.userType}"></td>
+
+
+        <td><a th:href="@{/users/delete(id=${u.id})}">delete</a> </td>
+    </tr>
+</table>
+</body>
+</html>

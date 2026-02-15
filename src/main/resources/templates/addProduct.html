@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Product</title>
+</head>
+<body>
+<th:block th:insert="fragments/HeaderFragments::header"></th:block>
+Add Product
+
+<form action="/products/add" method="post" enctype="multipart/form-data">
+  Title: <input type="text" name="title"><br>
+  Price: <input type="text" name="price"><br>
+  Description : <input type="text" name="description"><br>
+  Category: <select name="category.id">
+  <option th:each="user : ${users}"
+          th:value="${user.id}"
+          th:text="${user.name}"></option>
+</select><br>
+  <div th:each="c : ${categoriese}">
+    <span th:text="${c.name}"></span> <input type="checkbox" name="categories" th:value="${c.id}">
+  </div> <br>
+  <input type="file" name="pic"> <br>
+  <input type="submit" value="Submit">
+</form>
+</body>
+</html>

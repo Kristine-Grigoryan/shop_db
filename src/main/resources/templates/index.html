@@ -1,0 +1,16 @@
+!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Main Page</title>
+</head>
+<body>
+
+<th:block th:insert="fragments/HeaderFragments::header"></th:block>
+
+<a th:if="${user}  != null" href="/logout">Logout</a> <br><br>
+<a th:if="${user}  == null" href="/login" th:text="#{main.login}">Login</a> <br><br>
+<a th:if="${user}  == null" href="/registerPage" th:text="#{main.register}">Register</a> <br><br>
+
+</body>
+</html>
